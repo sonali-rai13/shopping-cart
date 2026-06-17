@@ -3,7 +3,9 @@ import { ref, onMounted } from 'vue'
 import { useCartStore } from '../stores/cart'
 import { fetchProducts, postProduct } from '../services/cartApi'
 import CartItemRow from '../components/CartItemRow.vue'
+import { useToast } from '../composables/useToast'
 
+const { showToast } = useToast()
 const store = useCartStore()
 const addingItem = ref(false)
 
@@ -45,15 +47,17 @@ async function handleAddItem() {
     const product = await postProduct(payload)
     const newProduct = { ...product, id: Date.now() }
     store.addItem(newProduct)
+    showToast('Item added to cart!')
   } catch (e) {
     store.error = 'Failed to add item'
+    showToast('Failed to add item', 'error')
   } finally {
     addingItem.value = false
   }
 }
 
 function handleCheckout() {
-  alert('Proceeding to checkout!')
+  showToast('Proceeding to checkout!')
 }
 
 function handleCalculateShipping() {

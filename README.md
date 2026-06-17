@@ -100,3 +100,5 @@ src/
 ## API
 
 Data is fetched from [FakeStoreAPI](https://fakestoreapi.com) — a free public REST API for frontend prototyping. POST requests are simulated; data does not persist on the server.
+
+**Live demo:** https://shopping-cart-rose-delta.vercel.app/
